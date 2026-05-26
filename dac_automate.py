@@ -255,17 +255,23 @@ def setup_logging(log_file: str) -> logging.Logger:
 class DACBackendAPI:
     """Client for the DAC inception backend API."""
 
-    # Known endpoint patterns — try these in order
+    # Known endpoint patterns — try these in order (from frontend reverse engineering)
     ENDPOINTS = {
-        "register":    ["/api/auth/register", "/api/register", "/api/user/register"],
-        "login":       ["/api/auth/login", "/api/login", "/api/user/login"],
-        "badge":       ["/api/badge/claim", "/api/claim-badge", "/api/tasks/claim-badge"],
-        "flash_badge": ["/api/badge/flash", "/api/claim-flash-badge", "/api/tasks/claim-flash"],
-        "task":        ["/api/tasks/complete", "/api/complete-task", "/api/task/complete"],
-        "faucet":      ["/api/faucet/claim", "/api/claim-faucet", "/api/faucet"],
-        "crate":       ["/api/crate/open", "/api/open-crate", "/api/crates/open"],
-        "tasks_list":  ["/api/tasks", "/api/tasks/list", "/api/user/tasks"],
-        "profile":     ["/api/user/profile", "/api/auth/me", "/api/profile"],
+        "register":    ["/api/auth/wallet/", "/api/inception/sync/"],
+        "login":       ["/api/auth/wallet/", "/api/inception/profile/"],
+        "badge":       ["/api/inception/claim-badge/", "/api/inception/nft/claim-signature/"],
+        "flash_badge": ["/api/inception/flash-badge/claim/"],
+        "task":        ["/api/inception/task/"],
+        "faucet":      ["/api/inception/faucet/", "/api/inception/faucet/queue/"],
+        "crate":       ["/api/inception/crate/open/"],
+        "tasks_list":  ["/api/inception/task/"],
+        "profile":     ["/api/inception/profile/"],
+        "config":      ["/api/inception/config/"],
+        "badges":      ["/api/inception/badges/catalog/"],
+        "sync":        ["/api/inception/sync/"],
+        "confirm_burn": ["/api/inception/exchange/confirm-burn/"],
+        "confirm_stake": ["/api/inception/exchange/confirm-stake/"],
+        "network":     ["/api/inception/network/"],
     }
 
     def __init__(self, base_url: str, logger: logging.Logger):
